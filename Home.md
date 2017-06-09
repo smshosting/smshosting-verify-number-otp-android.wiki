@@ -57,6 +57,7 @@ SmshostingVerify.verifyPinWithIdandCode(verifyId, pinEditText.getText().toString
                        //Verification failed, handle error...
                     } 
                     else {
+                        //Request Done
                         if (result.has("verify_status")) {
                             String status = null;
                             try {
