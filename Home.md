@@ -48,27 +48,37 @@ SmshostingVerify.sendPinWithPhoneNumberAndText(phoneNumber, "SMSHosting code ${v
 ```
 ### Verify Pin
 ```Java
-SmshostingVerify.verifyWithIdAndCode(verifyId: verifyId, verifyCode: pinTextField.text!, completion: {
-(result: [String:Any]) in
-   DispatchQueue.main.async {
-         if(result["errorCode"] == nil){
-            //Request Done
-            if(result["verify_status"] != nil){
-                  let statusString:String = result["verify_status"] as! String
-                  if(statusString == "VERIFIED"){
-                     //Verification done!                      
-                  }
-                  else{
-                     //Verification failed, entered pin is not valid
-                  }
+SmshostingVerify.verifyPinWithIdandCode(verifyId, pinEditText.getText().toString(), this, new SmshostingVerify.SmshostingVerifyPinListener() {
+            @Override
+            public void onResponse(JSONObject result) {
+                if (result != null) {
+                    if (result.has("errorCode")) {
+                       //Request Error
+                       //Verification failed, handle error...
+                    } 
+                    else {
+                        if (result.has("verify_status")) {
+                            String status = null;
+                            try {
+                                status = result.getString("verify_status");
+                            } catch (JSONException e) {
+                                e.printStackTrace();
+                            }
+                            if (status != null && status.equals("VERIFIED")) {
+                               //Verification done!
+                            }
+                            else {
+                               //Verification failed, entered pin is not valid
+                            }
+                        }
+                    }
+                } 
+                else {
+                   //Request Error
+                   //Verification failed, handle error...
+                }
             }
-         }
-         else{
-            //Request Error
-            //Verification failed, handle error...
-         }
-      }
-   })
+        });
 ```
 ## MORE...
 Smshosting OTP API documentation: https://www.smshosting.it/it/docs/sms-rest-api/sms-otp
