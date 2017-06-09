@@ -46,6 +46,14 @@ SmshostingVerify.sendPinWithPhoneNumberAndText(phoneNumber, "SMSHosting code ${v
             }
         });
 ```
+Get verifyId from request result
+```Java
+try {
+   verifyId = result.getString("verify_id");
+} catch (JSONException e) {
+   e.printStackTrace();
+}
+```
 ### Verify Pin
 ```Java
 SmshostingVerify.verifyPinWithIdandCode(verifyId, pinEditText.getText().toString(), this, new SmshostingVerify.SmshostingVerifyPinListener() {
